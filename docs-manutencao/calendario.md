@@ -1,5 +1,7 @@
 # Programação de visitas
 
+Situação em 29/11/2026: os seis registros atuais estão com `status: "a_definir"` e sem dados, então nenhum evento aparece e a página orienta o visitante a acompanhar o Instagram.
+
 Adicione ou atualize registros em `data/eventos.json`. A página `pages/visite.html` mostra somente eventos confirmados ou publicados com título (`nome`), data válida (`AAAA-MM-DD`) e descrição preenchida. Os próximos eventos aparecem primeiro; eventos passados, se houver, vêm depois.
 
 ```json
@@ -8,7 +10,7 @@ Adicione ou atualize registros em `data/eventos.json`. A página `pages/visite.h
   "nome": "Nome confirmado do evento",
   "data": "AAAA-MM-DD",
   "descricao": "Descrição aprovada",
-  "imagem": "assets/img/foto-autorizada.webp",
+  "imagem": "assets/imagens_viladoartesao/foto-autorizada.webp",
   "imagem_alt": "Descrição objetiva da imagem",
   "categoria": "Feiras e exposições",
   "informacoes_adicionais": "Informação confirmada",

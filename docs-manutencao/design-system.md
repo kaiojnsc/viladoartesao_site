@@ -41,7 +41,7 @@ The generic `.card` is a flexible surface. Specialist cards share its spacing, b
 ```html
 <article class="artisan-card">
   <div class="artisan-card__media">
-    <img src="../assets/img/imagem-confirmada.webp" alt="Descrição objetiva da imagem">
+    <img src="../assets/imagens_viladoartesao/imagem-confirmada.webp" alt="Descrição objetiva da imagem">
   </div>
   <div class="artisan-card__body">
     <p class="artisan-card__craft">Categoria confirmada</p>

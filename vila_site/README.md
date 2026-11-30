@@ -1,76 +1,61 @@
 # Vila do Artesão
 
-Site institucional estático da Vila do Artesão, em Campina Grande, Paraíba. Feito com HTML, CSS, JavaScript ES modules e arquivos JSON. Não exige backend, etapa de build, dependências pagas ou instalação de pacotes.
+Site institucional estático da Vila do Artesão, em Campina Grande, Paraíba. Feito com HTML, CSS, JavaScript ES modules e arquivos JSON, sem backend, etapa de build ou instalação de pacotes.
 
-## Começar a usar
+Os guias de manutenção ficam fora desta pasta, em [`../docs-manutencao/`](../docs-manutencao/README.md).
 
-1. Baixe ou clone o repositório.
-2. Para visualizar, abra `index.html` em um navegador. Para testar os módulos JavaScript e os arquivos JSON localmente, use um servidor estático, pois alguns navegadores bloqueiam `fetch()` quando a página é aberta como `file://`.
-3. Faça as alterações nos arquivos indicados neste README e nos guias em `docs/`.
-4. Antes de publicar, confira as páginas e os dados em um servidor local e revise o checklist de [`docs/publicacao-github-pages.md`](docs/publicacao-github-pages.md).
+## Visualizar localmente
 
-O site não tem etapa de compilação. O arquivo `index.html` na raiz é a página inicial. Recursos compartilhados, páginas e conteúdo JSON usam caminhos relativos ao projeto, para funcionar tanto em um domínio próprio quanto em endereços de projeto do GitHub Pages (`usuario.github.io/nome-do-repositorio/`).
+Os módulos carregam JSON com `fetch()`, que o navegador bloqueia em páginas abertas como `file://`. Use um servidor estático dentro desta pasta:
 
-## Estrutura do projeto
+```bash
+python3 -m http.server 8765
+```
 
-| Caminho | Responsabilidade |
+Depois abra `http://localhost:8765`.
+
+## Estrutura
+
+| Caminho | Conteúdo |
 |---|---|
-| `index.html` | Página inicial e ponto de entrada do site. |
-| `pages/` | Páginas institucionais: sobre, artesãos, Na mídia, Visite a Vila, roteiros, avaliações, mapa, FAQ, agendamento e privacidade. |
-| `assets/img/` | Fotografias autorizadas e imagens de conteúdo. |
-| `assets/logos/` | Logos da Vila do Artesão e da UNIFACISA. |
-| `assets/mascote/` | Arquivos da mascote. |
-| `assets/mapa/` | Arquivo do mapa a ser fornecido para substituir o espaço provisório. |
-| `css/` | Reset, variáveis visuais, estilos globais, componentes, responsividade e estilos por página. |
-| `js/` | Inicialização do site, cabeçalho/rodapé compartilhados e módulos interativos. |
-| `data/` | Conteúdos JSON carregados no navegador; não é banco de dados. |
-| `docs/` | Guias de manutenção, conteúdo, formulários e publicação. |
-| `favicon.svg`, `robots.txt`, `sitemap.xml`, `.nojekyll` | Arquivos auxiliares de publicação e SEO. |
-
-Mais detalhes: [`docs/estrutura.md`](docs/estrutura.md).
+| `index.html` | Página inicial. |
+| `pages/` | Páginas internas. `calendario`, `contato`, `historias` e `experiencias` apenas redirecionam. |
+| `assets/imagens_viladoartesao/` | Fotografias da Vila. Os arquivos `.HEIC` não são exibidos pelos navegadores e não são usados nas páginas. |
+| `assets/logos/`, `assets/mascote/` | Marcas institucionais e o mascote Lino. |
+| `css/` | Estilos globais, componentes, animações, acessibilidade e estilos por página. |
+| `js/` | Inicialização, cabeçalho e rodapé compartilhados, traduções e módulos das páginas. |
+| `data/` | Conteúdo em JSON: artesãos, eventos, mídia, FAQ, vídeos e configuração do formulário. É público. |
+| `docs/` | Contém apenas a planilha de recadastramento, que precisa sair da pasta publicada. |
+| `favicon.svg`, `robots.txt`, `sitemap.xml` | Arquivos auxiliares de publicação. |
 
 ## Atualizar conteúdo
 
-- **Artesãos:** altere `data/artesaos.json`, preservando cada registro e os campos de origem. Consulte [`docs/artesaos.md`](docs/artesaos.md).
-- **Eventos:** altere `data/eventos.json`; a página Visite a Vila exibe apenas registros com título, data válida, descrição e status confirmado/publicado. Consulte [`docs/calendario.md`](docs/calendario.md).
-- **Na mídia:** atualize `data/midia.json` somente com publicações e vídeos públicos verificáveis; imagens exigem autorização de uso. Consulte [`docs/midia.md`](docs/midia.md).
-- **Histórias:** `data/historias.json` é um arquivo legado e não alimenta uma página pública. Não publique biografias, relatos ou links individuais sem confirmação e autorização. Consulte [`docs/historias.md`](docs/historias.md).
-- **Página inicial:** os segmentos exibidos seguem as categorias do recadastramento disponibilizado ao projeto. Perfis, galeria, conteúdos editoriais e depoimentos permanecem como espaços de preparação até que existam dados, fotografias e autorizações confirmados.
-- **Mapa:** coloque o arquivo em `assets/mapa/` e atualize os atributos do componente em `pages/mapa.html`. Consulte [`docs/mapa.md`](docs/mapa.md).
-- **Horário de funcionamento:** atualize `js/site-config.js`, registre a data somente após confirmação administrativa e confira feriados e programações especiais.
-- **Telefone/WhatsApp oficial:** atualize `data/contato.json` somente após confirmação. Consulte [`docs/contato.md`](docs/contato.md).
-- **Agendamento:** configure o endpoint e a aprovação do aviso antes de ativar o envio. Consulte [`docs/agendamento.md`](docs/agendamento.md).
-- **Avaliações:** o recebimento depende de um formulário externo aprovado. Consulte [`docs/avaliacoes.md`](docs/avaliacoes.md).
+- **Artesãos:** `data/artesaos.json`. Veja [`artesaos.md`](../docs-manutencao/artesaos.md).
+- **Eventos:** `data/eventos.json`. Só aparecem eventos confirmados, com nome, data e descrição. Veja [`calendario.md`](../docs-manutencao/calendario.md).
+- **Na mídia e vídeos:** `data/midia.json` e `data/avaliacoes.json`. Veja [`midia.md`](../docs-manutencao/midia.md).
+- **Perguntas frequentes:** `data/faq.json`. Veja [`faq.md`](../docs-manutencao/faq.md).
+- **Sobre a Vila:** texto em `pages/sobre.html`; as traduções ficam em `js/i18n/static-catalog.js`.
+- **Horário e endereço:** `js/site-config.js`.
+- **E-mail oficial:** `js/components.js` (rodapé) e `pages/visite.html`. Veja [`contato.md`](../docs-manutencao/contato.md).
+- **Formulário de visita:** `data/agendamento-config.json`. Veja [`agendamento.md`](../docs-manutencao/agendamento.md).
+- **Traduções:** veja [`i18n.md`](../docs-manutencao/i18n.md).
 
-Não publique dados de contato, imagens, biografias, eventos, horários ou serviços sem autorização ou confirmação. O site é público: arquivos em `data/` podem ser baixados por qualquer pessoa.
+Não publique contatos, imagens, biografias, eventos ou horários sem autorização ou confirmação. Tudo o que está nesta pasta pode ser baixado por qualquer pessoa.
 
-## Publicar no GitHub Pages
+## Formulário e serviços externos
 
-1. Envie o projeto para um repositório GitHub e confirme que a branch principal se chama `main`.
-2. Confirme que `index.html` está na raiz do repositório, e não dentro de uma subpasta.
-3. No GitHub, abra **Settings → Pages**.
-4. Em **Build and deployment**, selecione **Deploy from a branch**.
-5. Selecione a branch **main** e a pasta **/(root)**; clique em **Save**.
-6. Aguarde a conclusão da publicação e abra o endereço mostrado na seção Pages.
-7. Teste o endereço inicial e as páginas internas, além dos JSON, imagens, CSS e JavaScript. O endereço de projeto normalmente inclui o nome do repositório no caminho.
+O único formulário do site é o de solicitação de visita. Ele permanece desativado até que `formspree_endpoint` seja preenchido e `privacy_notice_approved` seja `true`. Quando ativado, envia os dados pelo Formspree para o e-mail oficial da Vila. Não há WhatsApp institucional publicado, porque o número oficial ainda não foi informado.
 
-Não é necessário definir comando de build nem pasta de saída. O arquivo `.nojekyll` solicita que o GitHub Pages publique os arquivos sem processamento Jekyll. Veja o checklist completo em [`docs/publicacao-github-pages.md`](docs/publicacao-github-pages.md).
+Não coloque chaves privadas, tokens ou senhas em arquivos do site.
 
-**Limitação deste ambiente:** a pasta de trabalho atual não contém diretório `.git` nem conexão com um repositório remoto. Assim, a seleção da branch `main` e da pasta `/(root)` deve ser feita depois que o projeto estiver enviado ao GitHub.
+## Publicação
 
-## Formulários e serviços externos
-
-O projeto não coleta respostas sem integração configurada. O formulário de visita começa desabilitado até que exista um endpoint válido e o aviso de privacidade tenha sido aprovado. O formulário de avaliações também permanece em prévia até que um Google Forms público seja configurado. WhatsApp permanece inativo sem o contato oficial.
-
-Não inclua chaves privadas, tokens, credenciais ou dados pessoais não autorizados em arquivos do site. Configurações que ficam em JSON ou JavaScript são públicas.
+O site ainda não está publicado no GitHub Pages (conferido em 29/11/2026). Como os arquivos ficam em `vila_site/`, e não na raiz do repositório, leia [`publicacao-github-pages.md`](../docs-manutencao/publicacao-github-pages.md) antes de ativar.
 
 ## Verificação antes de publicar
 
-- Abra a página inicial e todas as páginas pelo site publicado.
-- Teste o menu, os botões, filtros, busca e links do catálogo.
-- Confirme que os artesãos só aparecem após o botão de abertura.
-- Verifique imagens e JSON na aba Network do navegador.
-- Confira Instagram, Google Maps e vídeos.
-- Teste formulários apenas depois de configurá-los e revise os textos de sucesso/erro.
-- Teste em celular e desktop; navegue também com teclado.
-- Confira o guia [`docs/publicacao-github-pages.md`](docs/publicacao-github-pages.md).
+- Abra todas as páginas e confira o console e a aba Network, sem erros 404.
+- Teste o menu, o seletor de idioma, os segmentos, a busca e os filtros do catálogo.
+- Confira os links de Instagram, Google Maps, e-mail e vídeos.
+- Teste em celular e computador e navegue também pelo teclado.
+- Teste o formulário somente depois de configurado, no endereço HTTPS publicado.

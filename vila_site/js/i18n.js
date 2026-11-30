@@ -124,6 +124,12 @@ function translatePattern(source) {
       : `Contactar a ${match[1]} por WhatsApp`;
   }
 
+  match = /^Vídeo: (.+)$/.exec(source);
+  if (match) {
+    const subject = translate(match[1]);
+    return `Video: ${subject}`;
+  }
+
   match = /^Imagem de (.+)$/.exec(source);
   if (match) {
     const subject = translate(match[1]);

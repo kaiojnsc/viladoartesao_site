@@ -1,45 +1,29 @@
 # Publicação no GitHub Pages
 
-Este projeto não usa build: publique os arquivos existentes diretamente da branch `main`, na pasta raiz (`/(root)`).
+Situação em 29/11/2026: o GitHub Pages não está ativo nos repositórios `kaiojnsc/viladoartesao_site` e `thayslancosta/viladoartesao_site`, e nenhum domínio foi informado.
 
-## Preparar o repositório
+O projeto não usa build. O ponto de atenção é a estrutura: o site fica em `vila_site/`, mas a opção **Deploy from a branch** só publica a raiz (`/(root)`) ou a pasta `/docs`. Escolha uma das alternativas:
 
-1. Crie ou use um repositório GitHub para o projeto.
-2. Envie todas as pastas e arquivos desta pasta do projeto, incluindo `index.html`, `pages/`, `assets/`, `css/`, `js/`, `data/` e `.nojekyll`.
-3. Na branch principal, confirme que `index.html` está na raiz. A estrutura correta é `index.html` e `pages/`; não `vila_site/index.html` dentro de uma pasta adicional.
-4. Faça commit e envie as alterações para `main`.
+1. **GitHub Actions (recomendado):** em **Settings → Pages → Source**, escolha **GitHub Actions** e crie um workflow que publique a pasta `vila_site/` (ações `actions/upload-pages-artifact` com `path: vila_site` e `actions/deploy-pages`). A estrutura do repositório não muda.
+2. **Mover o site para a raiz:** mova o conteúdo de `vila_site/` para a raiz da `main` e publique `main` em `/(root)`. Isso exige atualizar os caminhos citados nos guias.
 
-## Ativar a publicação
-
-No repositório GitHub:
-
-1. Acesse **Settings → Pages**.
-2. Em **Build and deployment → Source**, selecione **Deploy from a branch**.
-3. Em **Branch**, selecione `main` e `/ (root)`.
-4. Clique em **Save**.
-5. Aguarde o workflow automático do GitHub Pages concluir. O endereço publicado aparece na mesma tela.
-
-Se `main` ou `/ (root)` não estiver disponível, confirme que a branch existe e que os arquivos já foram enviados. A configuração do painel não pode ser aplicada por arquivos locais; precisa ser salva no repositório do GitHub.
+Antes de publicar, retire a planilha de recadastramento de `vila_site/docs/` (veja `../PENDENCIAS_PRIVACIDADE.md`); caso contrário ela ficará acessível pelo endereço do site.
 
 ## Conferir a publicação
 
-Abra o endereço de Pages informado pelo GitHub. Para um repositório de projeto, normalmente será parecido com `https://USUARIO.github.io/REPOSITORIO/`; não use esse exemplo como endereço real.
+O endereço de um repositório de projeto costuma ser `https://USUARIO.github.io/REPOSITORIO/`; não use esse exemplo como endereço real. Confira pelo menos:
 
-Confira pelo menos:
+- a página inicial e as páginas internas, por exemplo `pages/artesaos.html`;
+- os arquivos de `data/`, uma imagem, um CSS, um JavaScript e `favicon.svg`;
+- menu, rodapé, seletor de idioma, segmentos e busca do catálogo, links externos e e-mail;
+- console e aba Network, sem erros 404 nos recursos do site.
 
-- página inicial em `/REPOSITORIO/` e `/REPOSITORIO/index.html`;
-- páginas internas, por exemplo `/REPOSITORIO/pages/artesaos.html`;
-- `data/artesaos.json`, `data/eventos.json`, `data/historias.json` e demais JSON;
-- uma imagem em `assets/`, um CSS, um JavaScript e `favicon.svg`;
-- menu, links do rodapé, busca e filtros de artesãos, mapa e links externos;
-- console e aba Network do navegador, sem erros 404 nos recursos do próprio site.
+Caminhos locais iniciados por `/` apontam para a raiz do domínio e quebram em páginas de projeto; mantenha os caminhos relativos.
 
-Em GitHub Pages de projeto, caminhos locais iniciados por `/` apontam para a raiz do domínio e podem quebrar os recursos. Os arquivos atuais devem ser referenciados relativamente. Não remova o prefixo do repositório nem fixe o domínio dentro dos módulos.
-
-Os formulários de agendamento/avaliação e o WhatsApp só funcionarão depois de configurados com os endereços oficiais. Valide-os também no endereço HTTPS publicado; não habilite configurações de teste.
+O formulário de visita só funcionará depois de configurado (veja [`agendamento.md`](agendamento.md)). Teste-o no endereço HTTPS publicado.
 
 ## Atualizações
 
-Para publicar conteúdo atualizado, faça commit e envie as alterações para `main`. O GitHub Pages publica novamente os arquivos. Aguarde o término da implantação e recarregue o site sem cache para verificar os JSON e recursos atualizados.
+Depois de ativado, cada envio para `main` publica o site novamente. Aguarde o término da implantação e recarregue sem cache.
 
-O `sitemap.xml` não deve receber domínio de exemplo. Preencha URLs absolutas apenas depois de confirmar o endereço final publicado; consulte [`seo.md`](seo.md).
+O `sitemap.xml` não deve receber domínio de exemplo. Preencha URLs absolutas apenas depois de confirmar o endereço final; veja [`seo.md`](seo.md).

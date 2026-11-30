@@ -5,6 +5,8 @@
 Grande/PB\
 **Tecnologia:** HTML5, CSS3, JavaScript ES6+ e JSON
 
+> **Nota de 29/11/2026:** este guia é um registro histórico dos prompts usados no projeto e não deve ser executado novamente sem revisão: parte das funcionalidades citadas (mapa interno, formulário de avaliações, histórias e roteiros em JSON) foi retirada. A situação atual está em `../relatorio-pendencias-vila-do-artesao.md` e `../PENDENCIAS_PRIVACIDADE.md`.
+
 ## 1. Finalidade
 
 Este documento reúne os prompts finais para corrigir, validar e preparar

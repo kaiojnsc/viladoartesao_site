@@ -11,6 +11,7 @@ Este documento reúne as informações que ainda faltam no site da Vila do Artes
 - **Como ficou:** a legenda agora diz "Lino, o mascote da Vila do Artesão". O texto alternativo da imagem deixou de dizer "não é uma fotografia da Vila".
 - **Pendência:** receber fotografias oficiais dos espaços da Vila (fachada, chalés, ambientes internos), com autorização de uso e crédito do fotógrafo.
 - **Responsável sugerido:** administração da Vila / equipe de comunicação.
+- **Situação em 29/11/2026:** parcialmente resolvida. O topo da página inicial usa uma foto da entrada da Vila, e as galerias da página inicial e de "Sobre a Vila" têm fotografias creditadas a Caroline Mota. Ainda faltam fotos dos chalés e dos ambientes internos, com autorização de uso registrada.
 
 ## 2. Cronologia e dados históricos institucionais (home, seção "Um lugar de encontros, saberes e criação")
 
@@ -19,6 +20,7 @@ Este documento reúne as informações que ainda faltam no site da Vila do Artes
 - **Como ficou:** o parágrafo termina em "...valorizar as pessoas que fazem parte da Vila."
 - **Pendência:** levantar e validar com a equipe responsável a cronologia da Vila (marcos, gestões, reformas, eventos importantes) e outros dados institucionais. Depois de validados, podem entrar na página "Sobre a Vila".
 - **Responsável sugerido:** administração da Vila / Agência Municipal de Desenvolvimento (AMDE).
+- **Situação em 29/11/2026:** parcialmente resolvida. A página "Sobre a Vila" foi atualizada com a fundação (dezembro de 2010), a gestão da AMDE, a revitalização de 2024 e dados de público, com base em fontes públicas e no documento da inscrição da Vila no Prêmio Sebrae Prefeitura Empreendedora. Falta a equipe validar esses dados e fornecer uma cronologia mais completa.
 
 ## 3. Explicação do funcionamento dos segmentos (página Artesãos)
 
@@ -30,3 +32,4 @@ Este documento reúne as informações que ainda faltam no site da Vila do Artes
 - **Como ficou:** um clique no segmento já abre o catálogo filtrado. Por isso o aviso deixou de ser necessário, e a descrição passou a ser "Toque em um segmento para ver quem trabalha com ele."
 - **Pendência:** alguns artesãos estão cadastrados com a categoria "Não informado" em `vila_site/data/artesaos.json`. Eles continuam aparecendo em "Todos os segmentos", mas não podem ser encontrados por segmento. É preciso confirmar com cada um deles o segmento correto e atualizar o cadastro.
 - **Responsável sugerido:** administração da Vila (recadastramento).
+- **Situação em 29/11/2026:** pendente. Três registros continuam com a categoria "Não informado".

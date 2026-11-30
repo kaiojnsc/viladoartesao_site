@@ -570,6 +570,10 @@ textarea.form-field__control {
   color: #f2d284;
 }
 
+.contact-email {
+  overflow-wrap: anywhere;
+}
+
 .footer-contact p {
   margin-top: var(--space-1);
 }

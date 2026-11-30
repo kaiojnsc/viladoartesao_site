@@ -110,6 +110,7 @@ export function renderSharedLayout() {
             <h2 class="footer-heading">Encontre a Vila</h2>
             <a href="https://www.instagram.com/viladoartesaocg/" target="_blank" rel="noopener noreferrer">Instagram oficial</a>
             <a href="https://maps.app.goo.gl/HLXZMhie1bfWJQSa8" target="_blank" rel="noopener noreferrer">Localização no Google Maps</a>
+            <a class="contact-email" href="mailto:viladoartesaocgpb@gmail.com" data-i18n-ignore>viladoartesaocgpb@gmail.com</a>
           </div>
         </div>
         <div class="footer-bottom">

@@ -4,11 +4,16 @@ O formulário da página `pages/agendamento.html` envia dados diretamente a um e
 
 ## Habilitar o envio
 
-1. Crie um formulário no Formspree e valide o recebimento, as notificações, quem terá acesso às respostas, a retenção dos dados e as condições de uso aplicáveis.
-2. Atualize `formspree_endpoint` em `data/agendamento-config.json` com o endpoint HTTPS público fornecido pelo Formspree, no formato `https://formspree.io/f/IDENTIFICADOR`. Esse endpoint é público por natureza; não use tokens privados neste arquivo.
-3. Obtenha as informações institucionais pendentes listadas fora da pasta publicada e aprove o aviso definitivo antes de disponibilizá-lo no site.
-4. Somente após essa revisão, altere `privacy_notice_approved` para `true`.
-5. Teste o envio em hospedagem HTTPS, inclusive validação, entrega ao responsável e mensagem de confirmação.
+O destino definido para as solicitações é o e-mail oficial da Vila, `viladoartesaocgpb@gmail.com`. Os passos 1 a 3 devem ser feitos por alguém da equipe com acesso a essa caixa. Não compartilhe a senha do e-mail nem a do Formspree.
+
+1. Em https://formspree.io, crie uma conta usando o e-mail oficial e confirme o cadastro pelo link recebido.
+2. Crie um formulário (por exemplo, "Solicitação de visita") e confira se o destinatário é o e-mail oficial.
+3. Copie o endereço do formulário, no formato `https://formspree.io/f/IDENTIFICADOR`, e envie à equipe que mantém o site. Esse endereço é público por natureza.
+4. Antes de usar o plano gratuito no site publicado, confirme nos termos ou com o suporte se isso é permitido: a página de planos o descreve como "For testing and development". Consultada em 29 de novembro de 2026, ela informava 50 envios por mês, exibição dos últimos 30 dias no painel e armazenamento até a exclusão. Confira os valores atuais em https://formspree.io/plans.
+5. Revise e aprove o [rascunho do aviso de privacidade](rascunho-aviso-privacidade.md) e leve o texto aprovado para `pages/privacidade.html`, com as traduções em `js/i18n/static-catalog.js`.
+6. Preencha `formspree_endpoint` em `vila_site/data/agendamento-config.json`.
+7. Somente depois da aprovação, altere `privacy_notice_approved` para `true`.
+8. No site publicado em HTTPS, faça um envio de teste e confira a validação, a chegada ao e-mail oficial (inclusive na pasta de spam) e a mensagem de confirmação.
 
 Enquanto o endpoint estiver vazio ou o aviso de privacidade não estiver aprovado, os campos e o botão de envio permanecem desabilitados. A página não afirma que recebeu uma solicitação. Após uma resposta HTTP bem-sucedida do Formspree, informa que a solicitação foi recebida, mas que a visita só será confirmada após contato da equipe responsável.
 

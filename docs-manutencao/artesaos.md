@@ -1,9 +1,11 @@
 # Atualizar o catálogo de artesãos
 
 `data/artesaos.json` é a fonte local do catálogo. O navegador não carrega
-planilhas XLSX nem arquivos XML. A página inicia sem exibir a lista; os
-cadastros completos aparecem apenas quando a pessoa visitante seleciona
-**Fale com um dos nossos artesãos**.
+planilhas XLSX nem arquivos XML. A página inicia sem exibir a lista; ela
+aparece quando a pessoa visitante toca em um segmento (já filtrada) ou em
+**Fale com um dos nossos artesãos**. Os botões de segmento só aparecem para
+categorias com registros completos; registros em `Não informado` só aparecem
+em "Todos os segmentos".
 
 ## Atualizar registros
 
@@ -34,7 +36,7 @@ cadastros completos aparecem apenas quando a pessoa visitante seleciona
 
 4. Confirme com a equipe qualquer nome, número, chalé ou autorização duvidosa. Um chalé repetido não é, sozinho, evidência de duplicidade.
 5. Salve como UTF-8 e valide a sintaxe JSON.
-6. Em servidor local, abra `pages/artesaos.html`, confirme que a listagem começa fechada, clique para abrir e teste busca, segmentos, “Ver todos os artesãos” e “Limpar filtros”.
+6. Em servidor local, abra `pages/artesaos.html`, confirme que a listagem começa fechada, toque em um segmento e confira o filtro, depois teste a busca e o botão de abrir e ocultar o catálogo.
 
 ## Privacidade e WhatsApp
 

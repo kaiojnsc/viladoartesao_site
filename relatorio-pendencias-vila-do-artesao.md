@@ -3,6 +3,24 @@
 **Data da análise:** 16/11/2026
 **Escopo:** conferir se as pendências do resumo expandido correspondem à versão atual do site. Nenhum arquivo do site foi alterado nesta etapa.
 
+## Atualização em 29/11/2026
+
+Este relatório registra a análise de 16/11/2026 e foi mantido como histórico. Desde então, a situação mudou nos itens abaixo; os demais continuam como descritos.
+
+| # | Situação atual |
+|---|---|
+| 1b | **Resolvido por remoção.** Não há mais página nem arquivo de histórias; as rotas antigas redirecionam para Na mídia. |
+| 1c | **Resolvido por simplificação.** `roteiros.html` virou uma página de orientações com três cartões fixos; não há mais `data/roteiros.json`. |
+| 1d | **Parcialmente resolvido.** Os textos provisórios da página inicial foram retirados (registro em `Pendências de informações que foram removidas do site.md`). O FAQ não tem mais respostas marcadas como provisórias. |
+| 2 | **Fora do escopo atual.** O componente de mapa interno foi retirado; `mapa.html` mostra endereço, horário e link do Google Maps. O mapa dos chalés depende de a Vila fornecer o arquivo. |
+| 3a | **Pendente, com destino definido.** O envio será pelo Formspree para o e-mail oficial `viladoartesaocgpb@gmail.com`. Falta criar a conta, aprovar o aviso de privacidade (rascunho em `docs-manutencao/rascunho-aviso-privacidade.md`) e testar. |
+| 3b | **Parcialmente resolvido.** O formulário de avaliações foi retirado; a página mostra só vídeos. Os títulos dos vídeos continuam genéricos. |
+| 3c | **Resolvido.** Não haverá formulário de contato separado; o e-mail oficial aparece no rodapé e em Visite a Vila. |
+| 3d | **Pendente.** O número oficial de WhatsApp não foi informado; o antigo `data/contato.json` foi removido. |
+| 6a | **Pendente.** Em 29/11/2026, o GitHub Pages continuava inativo nos dois repositórios. |
+| 6b | **Parcialmente resolvido.** Os READMEs e o guia de publicação foram corrigidos. O site continua em `vila_site/`, o que exige publicar por GitHub Actions ou mover os arquivos. |
+| 7a | **Resolvido.** `docs-manutencao/README.md` lista todos os guias, e os guias foram revisados. |
+
 ## Limitação principal: a segunda versão não pôde ser comparada
 
 - A pasta `~/Downloads/viladoartesao_site-main(1)` está **vazia**.

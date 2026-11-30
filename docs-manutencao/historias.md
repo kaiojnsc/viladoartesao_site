@@ -1,5 +1,5 @@
-# Dados legados de histórias
+# Páginas antigas de histórias
 
-`data/historias.json` não alimenta uma página pública e está vazio: os registros anteriores estavam marcados como em preparação, sem confirmação de autorização para publicação. As antigas rotas `pages/historias.html` e `pages/experiencias.html` redirecionam para `pages/midia.html`.
+As páginas `pages/historias.html` e `pages/experiencias.html` apenas redirecionam para `pages/midia.html`. Não há mais arquivo de dados nem módulo de histórias; os vídeos e depoimentos ficam em `data/midia.json` (veja [`midia.md`](midia.md)).
 
-Não publique perfis, biografias, relatos, fotografias ou links individuais de artesãos sem confirmação e autorização explícita. A existência de um identificador de Reel não confirma que o conteúdo esteja acessível ou autorizado para divulgação.
+Não publique perfis, biografias, relatos, fotografias ou links individuais de artesãos sem confirmação e autorização explícita.
